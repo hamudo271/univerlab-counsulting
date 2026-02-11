@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle2, ArrowRight, Star, Zap, ShieldCheck, BarChart3 } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Star, Zap, ShieldCheck, BarChart3, ChevronRight } from 'lucide-react';
 import TextReveal from '../components/common/TextReveal';
 
 // Animation Variants
@@ -17,72 +17,77 @@ const staggerContainer = {
 const ServiceDetail = () => {
   const { id } = useParams();
 
+  // Scroll to top on mount
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
+
   const serviceData = {
     'service-1': {
-      title: "유튜브 채널 육성",
-      subtitle: "YouTube Channel Growth",
-      desc: "단순 업로드가 아닙니다. 철저한 기획과 알고리즘 분석으로 채널을 확실하게 성장시킵니다.",
-      heroImage: "https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=2000&auto=format&fit=crop",
+      title: "Corporate Strategy",
+      subtitle: "Management Diagnosis & Strategy",
+      desc: "감으로 하는 경영이 아닙니다. 철저한 데이터 분석과 시장 진단으로 기업의 성공 로드맵을 설계합니다.",
+      heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop",
       content: {
         intro: {
-          title: "알고리즘의 선택을 받는 비결",
-          text: "아무리 영상을 많이 올려도 조회수가 제자리라면 '기획'의 문제입니다. 유튜브는 더 이상 영상 창고가 아닌, 검색 엔진이자 커뮤니티입니다. 유니버랩은 채널의 정체성(Identity)을 확립하고, 시청자가 반응할 수밖에 없는 '킬러 콘텐츠'를 기획합니다. 썸네일 클릭률(CTR)과 시청 지속 시간(Retention)을 극대화하여 알고리즘의 파도를 타게 해드립니다."
+          title: "성공하는 기업의 시작점",
+          text: "기업이 정체되어 있다면 원인은 내부에 있습니다. 유니버랩은 객관적인 시각으로 기업의 '현재'를 진단하고, '미래'를 설계합니다. 재무, 인사, 운영, 전략 등 경영 전반의 데이터를 분석하여 핵심 문제(Key Problem)를 도출하고, 실행 가능한 전략(Actionable Strategy)을 수립합니다."
         },
         pricing: [
-          { name: "채널 진단 컨설팅", price: "550,000", vat: "VAT포함", features: ["채널 현황 분석", "경쟁사 벤치마킹", "콘텐츠 방향성 제시", "알고리즘 최적화 전략"] },
-          { name: "종합 성장 패키지", price: "3,500,000", vat: "VAT별도", features: ["전담 PM 배정", "기획/제작/업로드 올인원", "월간 성과 리포트", "썸네일 A/B 테스트", "댓글/커뮤니티 관리"] },
-          { name: "프리미엄 채널 매니지먼트", price: "5,500,000", vat: "VAT별도", features: ["채널 총괄 운영", "브랜디드 시리즈물 기획", "유튜브 쇼츠 연계", "광고 집행(Ads) 관리", "크리에이터 섭외"] }
+          { name: "기초 경영 진단", price: "3,000,000", vat: "VAT별도", features: ["기업 내/외부 환경 분석", "재무 제표 분석", "핵심 경쟁력 도출", "진단 리포트 제공"] },
+          { name: "중장기 전략 수립", price: "15,000,000", vat: "VAT별도", features: ["비전 2030 수립", "사업 포트폴리오 재편", "연차별 성장 로드맵", "조직 개편안 제시"] },
+          { name: "프리미엄 자문 (Retainer)", price: "5,500,000", vat: "월/VAT별도", features: ["경영진 정기 미팅 (주 1회/월 4회)", "수시 경영 자문", "의사결정 검토 및 리스크 관리", "투자 유치(IR) 자문"] }
         ]
       }
     },
     'service-2': {
-      title: "숏폼 바이럴 마케팅",
-      subtitle: "Short-form Viral Marketing",
-      desc: "15초 안에 세상을 사로잡습니다. 폭발적인 도달률로 브랜드 인지도를 높이세요.",
-      heroImage: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?q=80&w=2000&auto=format&fit=crop",
+      title: "Process Innovation",
+      subtitle: "Process & Performance Innovation",
+      desc: "열심히 일하는 것보다 잘하는 것이 중요합니다. 조직의 비효율을 제거하고 성과를 극대화합니다.",
+      heroImage: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2000&auto=format&fit=crop",
       content: {
         intro: {
-          title: "도파민을 자극하는 숏폼 전략",
-          text: "숏폼(Short-form)은 이제 선택이 아닌 필수입니다. 하지만 단순히 춤을 추거나 챌린지를 따라 하는 것만으로는 부족합니다. 브랜드의 핵심 메시지를 트렌디한 밈(Meme)과 결합하여 자연스럽게 소비되도록 만들어야 합니다. 유니버랩은 틱톡, 릴스, 유튜브 쇼츠의 생태계를 완벽하게 이해하고, '공유하고 싶은' 바이럴 영상을 만듭니다."
+          title: "숫자로 증명되는 조직의 변화",
+          text: "직원들은 열심히 하는데 성과가 안 나오나요? 시스템의 부재가 원인일 수 있습니다. 유니버랩은 모호한 목표 대신 명확한 KPI(핵심 성과 지표)를 설정하고, 이를 달성하기 위한 업무 프로세스(SOP)를 구축합니다. 개인의 역량에 의존하던 업무를 '시스템'으로 전환하여, 누가 해도 동일한 고성과를 내도록 만듭니다."
         },
         pricing: [
-          { name: "숏폼 기획/제작 (건당)", price: "330,000", vat: "VAT포함", features: ["트렌드 기반 기획", "네이티브함 살린 촬영/편집", "저작권 해결 음원"] },
-          { name: "바이럴 팩 (월 8편)", price: "2,200,000", vat: "VAT포함", features: ["주 2회 업로드 루틴", "채널 톤앤매너 최적화", "해시태그 유입 전략", "계정 육성 가이드"] },
-          { name: "메가 바이럴 패키지", price: "5,500,000", vat: "VAT포함", features: ["인플루언서 협업", "챌린지 캠페인 기획", "광고 집행 연계", "도달률 극대화 전략"] }
+          { name: "KPI 설정 및 평가 체계", price: "5,000,000", vat: "VAT별도", features: ["전사/팀/개인 KPI 도출", "성과 평가 모델링", "보상 체계(Incentive) 설계"] },
+          { name: "업무 프로세스 최적화", price: "8,000,000", vat: "VAT별도", features: ["AS-IS 프로세스 분석", "병목 구간(Bottleneck) 제거", "업무 매뉴얼(SOP) 제작", "협업 툴 도입 및 교육"] },
+          { name: "조직 문화 혁신", price: "10,000,000", vat: "VAT별도", features: ["조직 진단 설문", "핵심 가치 내재화 프로그램", "리더십 코칭", "타운홀 미팅 운영 지원"] }
         ]
       }
     },
     'service-3': {
-      title: "퍼포먼스 마케팅",
-      subtitle: "Performance Marketing",
-      desc: "데이터로 증명합니다. 광고비 대비 최고의 매출 효율(ROAS)을 달성하세요.",
-      heroImage: "https://images.unsplash.com/photo-1574717432707-c25c8587a3ea?q=80&w=2000&auto=format&fit=crop",
+      title: "Scale-up & Ventures",
+      subtitle: "New Business & Scale-up",
+      desc: "시장의 판을 흔드는 게임 체인저가 되십시오. 새로운 성장 동력을 발굴하고 확장합니다.",
+      heroImage: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2000&auto=format&fit=crop",
       content: {
         intro: {
-          title: "돈 쓰는 광고가 아닌, 돈 버는 광고",
-          text: "좋은 상품이 있어도 고객이 모르면 팔리지 않습니다. 퍼포먼스 마케팅의 핵심은 '정확한 타겟팅'과 '설득력 있는 소재'입니다. 유니버랩은 고객의 구매 여정(Customer Journey)을 추적하여 이탈 지점을 개선하고, 구매 전환율(CVR)을 높이는 크리에이티브 소재를 끊임없이 테스트하고 최적화합니다."
+          title: "지속 가능한 성장을 위한 도전",
+          text: "기존 사업만으로는 성장에 한계가 있습니다. 유니버랩은 글로벌 트렌드와 시장의 빈틈(Niche)을 분석하여 귀사에 꼭 맞는 신규 비즈니스 모델(BM)을 제안합니다. 아이디어 발굴부터 타당성 검토(Feasibility Study), 파일럿 테스트, 그리고 본격적인 시장 진입(GTM)까지. 신사업의 성공 확률을 높이는 체계적인 프로세스를 제공합니다."
         },
         pricing: [
-          { name: "소재 기획/제작", price: "550,000", vat: "VAT포함", features: ["후킹 요소 극대화", "A/B 테스트용 베리에이션", "매체별(Meta/Google) 규격 최적화"] },
-          { name: "광고 운영 대행", price: "Consulting", vat: "별도 협의", features: ["매체 믹스 제안", "타겟팅 최적화", "실시간 비딩 관리", "성과 분석 리포트"] },
-          { name: "그로스 컨설팅", price: "3,300,000", vat: "VAT포함", features: ["퍼널 전체 진단", "랜딩페이지 개선 제안", "CRM 마케팅 전략", "LTV 증대방안"] }
+          { name: "신사업 타당성 검토", price: "10,000,000", vat: "VAT별도", features: ["시장 규모 및 성장성 분석", "경쟁사 현황 조사", "수익성 시뮬레이션", "리스크 요인 분석"] },
+          { name: "비즈니스 모델(BM) 설계", price: "Consulting", vat: "별도 협의", features: ["수익 창출 구조 설계", "파트너십 구축 전략", "MVP(최소기능제품) 기획", "GTM 전략 수립"] },
+          { name: "투자 유치(IR) 컨설팅", price: "30,000,000", vat: "성공보수 별도", features: ["IR 스토리라인 기획", "투자 제안서(Deck) 제작", "피칭 코칭", "투자기관 네트워킹"] }
         ]
       }
     },
     'service-4': {
-      title: "브랜드 솔루션",
-      subtitle: "Total Brand Solution",
-      desc: "브랜드의 시작부터 성장까지, 마케팅의 A to Z를 함께 고민합니다.",
-      heroImage: "https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?q=80&w=2000&auto=format&fit=crop",
+      title: "ESG Management",
+      subtitle: "ESG & Sustainability",
+      desc: "존경받는 기업이 오래 살아남습니다. 사회적 가치와 이익을 동시에 추구합니다.",
+      heroImage: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop",
       content: {
         intro: {
-          title: "하나의 팀처럼 움직이는 파트너",
-          text: "마케팅은 단기전이 아닌 장기전입니다. 유니버랩은 단순 대행사를 넘어, 귀사의 '마케팅 부서'가 되어드립니다. 브랜드 아이덴티티(BI) 정립부터 콘텐츠 마케팅, 퍼포먼스 광고까지 일관된 목소리로 고객에게 다가갑니다. 시장 진입(Go-to-Market) 전략부터 스케일업(Scale-up)까지 단계별 맞춤 솔루션을 제공합니다."
+          title: "기업 가치를 높이는 ESG 전략",
+          text: "ESG(환경, 사회, 지배구조)는 이제 기업 평가의 핵심 척도입니다. 유니버랩은 보여주기식 활동이 아닌, 기업의 본질과 연계된 진정성 있는 ESG 전략을 수립합니다. 친환경 프로세스 도입, 지역사회 공헌 프로그램, 투명한 지배구조 확립을 통해 이해관계자에게 신뢰받는 '지속 가능한 브랜드'를 만듭니다."
         },
         pricing: [
-          { name: "스타트업 패키지", price: "3,300,000", vat: "VAT포함", features: ["브랜드 메시지 정립", "기초 콘텐츠 세팅", "초기 마케팅 로드맵"] },
-          { name: "리브랜딩 프로젝트", price: "5,500,000", vat: "VAT 별도", features: ["기존 브랜드 진단", "NEW 컨셉 도출", "비주얼 리뉴얼 가이드", "런칭 캠페인"] },
-          { name: "CMO 서비스", price: "Consulting", vat: "월 고정", features: ["마케팅 총괄 이사 역할 수행", "연간 마케팅 예산/전략 수립", "사내 마케팅 팀 교육"] }
+          { name: "ESG 경영 진단", price: "5,000,000", vat: "VAT별도", features: ["K-ESG 가이드라인 기반 진단", "취약점 분석 및 개선 과제", "평가 등급 모의 시뮬레이션"] },
+          { name: "지속가능경영 보고서", price: "20,000,000", vat: "VAT별도/Start", features: ["중대성 평가", "데이터 검증", "보고서 기획 및 디자인", "제3자 검증 지원"] },
+          { name: "ESG 캠페인 기획/실행", price: "Consulting", vat: "별도 협의", features: ["차별화된 CSR/CSV 프로그램", "임직원 참여 캠페인", "대외 홍보 및 브랜딩"] }
         ]
       }
     }
@@ -92,9 +97,9 @@ const ServiceDetail = () => {
 
   if (!data) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-bg-primary text-text-primary">
+      <div className="min-h-screen flex items-center justify-center bg-[#050505] text-white">
         <div className="text-center">
-          <h2 className="text-4xl font-bold mb-4">Service Not Found</h2>
+          <h2 className="text-4xl font-serif font-bold mb-4">Service Not Found</h2>
           <Link to="/service" className="text-accent-primary hover:underline">Back to Services</Link>
         </div>
       </div>
@@ -102,46 +107,72 @@ const ServiceDetail = () => {
   }
 
   return (
-    <div className="bg-bg-primary min-h-screen transition-colors duration-500">
-      {/* Hero Section */}
-      <section className="relative pt-40 pb-20 overflow-hidden border-b border-black/10 dark:border-white/10">
+    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-accent-primary selection:text-white transition-colors duration-500">
+
+      {/* -------------------------------------------------------------------------- */
+      /*                               HERO SECTION                                 */
+      /* -------------------------------------------------------------------------- */}
+      <section className="relative h-[80vh] min-h-[600px] flex items-center overflow-hidden">
+        {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
-          <img src={data.heroImage} alt={data.title} className="w-full h-full object-cover opacity-10 dark:opacity-20" />
-          <div className="absolute inset-0 bg-gradient-to-b from-bg-primary/50 to-bg-primary" />
-        </div>
-        <div className="container mx-auto px-6 relative z-10">
-          <motion.div 
-            initial="hidden" animate="visible" variants={fadeInUp}
-            className="max-w-4xl"
+          <motion.div
+            initial={{ scale: 1.1 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 10, ease: "easeOut" }}
+            className="w-full h-full"
           >
-            <span className="text-accent-primary font-bold tracking-widest uppercase block mb-6">{data.subtitle}</span>
-            <h1 className="text-5xl md:text-8xl font-black text-text-primary mb-8 leading-tight">
-              {data.title}
-            </h1>
-            <p className="text-xl md:text-2xl text-text-secondary leading-relaxed font-medium max-w-3xl">
+            <img src={data.heroImage} alt={data.title} className="w-full h-full object-cover opacity-40" />
+          </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/30 via-[#050505]/60 to-[#050505]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-[#050505]/50 to-[#050505]" />
+        </div>
+
+        <div className="container mx-auto px-6 md:px-12 relative z-10 pt-20">
+          <motion.div
+            initial="hidden" animate="visible" variants={staggerContainer}
+            className="max-w-5xl"
+          >
+            <motion.div variants={fadeInUp} className="flex items-center gap-4 mb-8">
+              <Link to="/service" className="flex items-center gap-2 text-white/50 hover:text-white transition-colors text-sm font-bold tracking-widest uppercase">
+                <ChevronRight className="rotate-180" size={16} /> Back to Services
+              </Link>
+              <div className="w-12 h-px bg-white/20" />
+              <span className="text-accent-primary font-bold tracking-[0.2em] uppercase text-sm">{data.subtitle}</span>
+            </motion.div>
+
+            <motion.h1 variants={fadeInUp} className="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter mb-12 leading-[0.9]">
+              {data.title.split(' ').map((word, i) => (
+                <span key={i} className="block">{word}</span>
+              ))}
+            </motion.h1>
+
+            <motion.p variants={fadeInUp} className="text-xl md:text-2xl text-white/70 leading-relaxed font-light max-w-2xl border-l-2 border-accent-primary pl-8 ml-2">
               {data.desc}
-            </p>
+            </motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* Intro Section */}
-      <section className="py-32 border-b border-black/10 dark:border-white/10">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row gap-16 items-start">
-            <motion.div 
+      {/* -------------------------------------------------------------------------- */
+      /*                             INTRO & ANALYSIS                               */
+      /* -------------------------------------------------------------------------- */}
+      <section className="py-32 relative">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="flex flex-col lg:flex-row gap-20 items-start">
+            <motion.div
               initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
               className="flex-1"
             >
-              <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-8 leading-tight">
+              <span className="text-accent-primary font-bold tracking-widest uppercase block mb-4">The Challenge</span>
+              <h2 className="text-4xl md:text-5xl font-serif text-white mb-8 leading-tight">
                 {data.content.intro.title}
               </h2>
             </motion.div>
-            <motion.div 
+            <motion.div
               initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} transition={{ delay: 0.2 }}
               className="flex-1"
             >
-              <p className="text-lg text-text-secondary leading-relaxed whitespace-pre-line">
+              <p className="text-lg text-white/60 leading-relaxed whitespace-pre-line font-light">
                 {data.content.intro.text}
               </p>
             </motion.div>
@@ -149,65 +180,87 @@ const ServiceDetail = () => {
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <section className="py-32 bg-bg-secondary">
-        <div className="container mx-auto px-6">
-          <div className="mb-20 text-center">
-            <span className="text-accent-primary font-bold tracking-widest uppercase block mb-4">Pricing</span>
-            <h2 className="text-4xl md:text-6xl font-black text-text-primary">가격 안내</h2>
+      {/* -------------------------------------------------------------------------- */
+      /*                             PRICING (DEAL CARDS)                           */
+      /* -------------------------------------------------------------------------- */}
+      <section className="py-32 bg-[#0A0A0A] relative border-t border-white/5">
+        <div className="container mx-auto px-6 md:px-12 relative z-10">
+          <div className="mb-24 flex flex-col md:flex-row justify-between items-end gap-8 border-b border-white/10 pb-12">
+            <div>
+              <span className="text-accent-primary font-bold tracking-widest uppercase block mb-4">Engagements</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter">Services & Cost</h2>
+            </div>
+            <p className="text-white/40 max-w-md text-right hidden md:block">
+              투명한 정가제(Price Tag)를 통해<br />
+              예측 가능한 예산 범위 내에서 최상의 결과를 제공합니다.
+            </p>
           </div>
 
-          <motion.div 
+          <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid grid-cols-1 md:grid-cols-3 gap-8"
           >
             {data.content.pricing.map((plan, index) => (
-              <motion.div 
+              <motion.div
                 key={index}
                 variants={fadeInUp}
-                whileHover={{ y: -10, transition: { duration: 0.3 } }}
-                className="bg-bg-primary p-10 rounded-3xl border border-black/10 dark:border-white/10 hover:border-accent-primary transition-colors flex flex-col"
+                className="group relative bg-[#0F0F0F] border border-white/5 hover:border-accent-primary/30 transition-all duration-500 flex flex-col min-h-[600px]"
               >
-                <h3 className="text-2xl font-bold text-text-primary mb-2">{plan.name}</h3>
-                <span className="text-sm text-text-secondary mb-8 block">{plan.vat}</span>
-                
-                <div className="mb-8">
-                  <span className="text-3xl font-bold text-text-primary">₩{plan.price}</span>
-                  <span className="text-text-secondary"> / 건</span>
+                {/* Top: Header */}
+                <div className="p-10 border-b border-white/5 bg-[#121212] group-hover:bg-[#151515] transition-colors relative overflow-hidden">
+                  <div className="absolute top-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    <Star className="text-accent-primary/20 fill-accent-primary/20" size={60} strokeWidth={1} />
+                  </div>
+                  <h3 className="text-2xl font-serif text-white mb-2 relative z-10">{plan.name}</h3>
+                  <span className="text-xs font-bold tracking-widest text-white/30 uppercase block">{plan.vat}</span>
                 </div>
 
-                <ul className="space-y-4 mb-10 flex-grow">
-                  {plan.features.map((feature, i) => (
-                    <li key={i} className="flex items-center gap-3 text-text-secondary">
-                      <CheckCircle2 size={18} className="text-accent-primary shrink-0" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+                {/* Middle: Features */}
+                <div className="p-10 flex-grow">
+                  <div className="mb-10">
+                    <span className="text-4xl font-black text-white block mb-1">
+                      {plan.price === "Consulting" ? "Custom" : `₩${plan.price}`}
+                    </span>
+                    {plan.price !== "Consulting" && <span className="text-sm text-white/40 uppercase tracking-wider">Per Project / Basic</span>}
+                  </div>
 
-                <Link 
-                  to="/contact"
-                  className="w-full py-4 rounded-xl font-bold text-center bg-text-primary text-bg-primary hover:opacity-90 transition-opacity"
-                >
-                  문의하기
-                </Link>
+                  <ul className="space-y-6">
+                    {plan.features.map((feature, i) => (
+                      <li key={i} className="flex items-start gap-4 text-white/60 group-hover:text-white/80 transition-colors">
+                        <div className="mt-1 w-1 h-1 bg-accent-primary rounded-full shrink-0" />
+                        <span className="text-sm leading-relaxed font-light">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Bottom: Action */}
+                <div className="p-10 border-t border-white/5 mt-auto bg-[#121212] group-hover:bg-accent-primary group-hover:border-accent-primary transition-all duration-500">
+                  <Link to="/contact" className="flex items-center justify-between w-full group/btn">
+                    <span className="font-bold uppercase tracking-widest text-white/40 group-hover:text-white transition-colors text-sm">Inquire Now</span>
+                    <ArrowRight className="text-white/20 group-hover:text-white transform group-hover:translate-x-2 transition-all duration-300" />
+                  </Link>
+                </div>
               </motion.div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-32 bg-black text-white">
-        <div className="container mx-auto px-6 text-center">
-           <h2 className="text-4xl md:text-6xl font-black mb-8">돈되는 유튜브,<br/>그 비결을 알고 싶으신가요?</h2>
-           <p className="text-xl text-white/70 mb-12">유니버랩 미디어의 모든 연구 성과, 이제는 당신이 주인공이 될 차례입니다.</p>
-           <Link to="/contact" className="inline-flex items-center gap-3 px-10 py-5 bg-white text-black rounded-full font-bold text-lg hover:bg-accent-primary hover:text-white transition-all duration-300">
-             전문상담 받기 <ArrowRight size={20} />
-           </Link>
+      {/* -------------------------------------------------------------------------- */
+      /*                             CTA                                            */
+      /* -------------------------------------------------------------------------- */}
+      <section className="py-32 bg-[#050505] border-t border-white/10 text-center">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl md:text-5xl font-serif mb-12 text-white">
+            Ready to initiate change?
+          </h2>
+          <Link to="/contact" className="inline-block border-b border-white/30 pb-1 text-white/60 hover:text-white hover:border-white transition-all text-sm tracking-[0.2em] uppercase">
+            Start a Conversation
+          </Link>
         </div>
       </section>
     </div>

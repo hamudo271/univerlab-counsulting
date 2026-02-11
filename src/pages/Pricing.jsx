@@ -1,10 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight, Star, Crown, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import TextReveal from '../components/common/TextReveal';
 
-// Animation Variants
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
@@ -15,140 +13,166 @@ const staggerContainer = {
 };
 
 const Pricing = () => {
-  return (
-    <div className="bg-black min-h-screen text-white transition-colors duration-500">
-      {/* Hero Section */}
-      <section className="relative pt-40 pb-20 overflow-hidden border-b border-white/5">
-         {/* Ambient Light */}
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none" />
+  // Scroll to top
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
-        <div className="container mx-auto px-6 relative z-10">
-          <motion.div 
-            initial="hidden" animate="visible" variants={fadeInUp}
-            className="max-w-4xl"
-          >
-            <div className="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 font-bold tracking-widest uppercase text-sm">
-                Pricing
-                </span>
-            </div>
-            <h1 className="text-5xl md:text-8xl font-black text-white mb-8 leading-[1.1] tracking-tighter">
-              프리미엄<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">올인원 패키지</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-white/60 leading-relaxed font-medium max-w-3xl">
-              단순 대행이 아닌, 성과를 만드는 파트너십.<br/>
-              비즈니스 규모와 목표에 맞는 최적의 플랜을 제안합니다.
-            </p>
+  const packages = [
+    {
+      category: "Corporate Strategy",
+      desc: "지속 가능한 성장을 위한 기업의 두뇌",
+      icon: <Crown size={32} className="text-accent-primary" />,
+      items: [
+        {
+          title: "Management Diagnosis",
+          subtitle: "경영 진단 & 전략 수립",
+          price: "Project Basis",
+          features: ["기업 내/외부 환경 정밀 진단", "핵심 경쟁력 및 성장 동력 발굴", "중장기 비즈니스 로드맵 수립", "재무 건전성 및 리스크 분석"]
+        },
+        {
+          title: "Performance System",
+          subtitle: "성과 관리 시스템 구축",
+          price: "3~6 Months",
+          features: ["전사/팀/개인 KPI 설정", "성과 평가 시스템 설계", "보상 체계(Incentive) 최적화", "데이터 기반 의사결정 구조"]
+        },
+        {
+          title: "New Venture",
+          subtitle: "신사업 발굴 & 스케일업",
+          price: "Retainer / Project",
+          features: ["글로벌 벤치마킹 & 시장 조사", "신규 BM 설계 및 타당성 검토", "GTM(Go-to-Market) 전략", "투자 유치(IR) 및 피칭 코칭"]
+        },
+      ]
+    },
+    {
+      category: "Operations & HR",
+      desc: "조직의 실행력을 극대화하는 시스템",
+      icon: <Shield size={32} className="text-white/60" />,
+      items: [
+        {
+          title: "Process Innovation",
+          subtitle: "운영 효율화 컨설팅",
+          price: "Monthly Retainer",
+          features: ["업무 프로세스 진단(PI)", "운영 비용 절감 & 리스크 관리", "현장 문제 해결 & 개선 코칭", "임직원 역량 강화 교육"]
+        },
+        {
+          title: "Culture & Leadership",
+          subtitle: "조직 문화 & 리더십",
+          price: "Annual Partnership",
+          features: ["조직 몰입도 진단", "핵심 가치 내재화 프로그램", "리더십 & 중간관리자 코칭", "수평적 소통 문화 정착"]
+        },
+        {
+          title: "HR Structure",
+          subtitle: "HR 시스템 구축",
+          price: "Project Basis",
+          features: ["채용 전략 및 프로세스 설계", "직무 분석 & 조직 재설계", "커리어 패스(CDP) 로드맵", "인사 규정 및 제도 정비"]
+        },
+      ]
+    }
+  ];
+
+  return (
+    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-accent-primary selection:text-white relative overflow-hidden">
+      {/* Ambient Background */}
+      <div className="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
+
+      {/* Hero */}
+      <section className="relative pt-40 pb-32 container mx-auto px-6 md:px-12 z-10">
+        <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-4xl">
+          <motion.div variants={fadeInUp} className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-px bg-white/20" />
+            <span className="text-accent-primary font-bold tracking-[0.2em] uppercase text-sm">Memberships & Plans</span>
           </motion.div>
-        </div>
+
+          <motion.h1 variants={fadeInUp} className="text-5xl md:text-8xl font-black mb-10 leading-[0.9] tracking-tighter">
+            EXECUTIVE<br />
+            <span className="text-white/30 font-serif italic">ENGAGEMENTS.</span>
+          </motion.h1>
+
+          <motion.p variants={fadeInUp} className="text-xl text-white/60 leading-relaxed max-w-2xl font-light border-l border-white/20 pl-8">
+            단순한 자문이 아닙니다. 비즈니스의 운명을 바꾸는 파트너십입니다.<br />
+            귀사의 단계와 목표에 최적화된 경영 솔루션을 제안합니다.
+          </motion.p>
+        </motion.div>
       </section>
 
-      {/* Pricing Grid */}
-      <section className="py-32 relative">
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="space-y-32">
-            {/* Main Marketing */}
-            <div>
-              <motion.h3 
-                initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-                className="text-4xl font-black text-white mb-12 flex items-center gap-4"
-              >
-                <div className="w-2 h-12 bg-blue-500 rounded-full" />
-                유튜브 & 콘텐츠 마케팅
-              </motion.h3>
-              <motion.div 
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="grid grid-cols-1 md:grid-cols-3 gap-8"
-              >
-                {[
-                  { title: "유튜브 채널 육성 (Growth)", staff: "PM 1인 / 기획 1인 / 마케터 1인", period: "월 단위 계약", features: ["채널 정밀 진단 및 컨설팅", "알고리즘 최적화 기획", "콘텐츠 제작 및 업로드", "썸네일/제목 A/B 테스트", "월간 성과 분석 리포트", "댓글 관리 및 대댓글 소통"] },
-                  { title: "성과 기반 기획 (Planning)", staff: "기획 팀장 1인 / 데이터 분석가 1인", period: "건당/월당", features: ["경쟁사 및 트렌드 분석", "조회수 보장형 기획안", "촬영 가이드라인 제공", "업로드 스케줄링", "키워드(SEO) 최적화"] },
-                  { title: "퍼포먼스 편집 (Editing)", staff: "전문 에디터 1인 / 모션 디자이너 1인", period: "건당 제작", features: ["이탈률 방지 컷편집", "시선 유도 모션그래픽", "음원/자막 저작권 해결", "인트로/아웃트로 제작", "클릭률(CTR) 최적화 썸네일"] },
-                ].map((pkg, i) => (
-                  <motion.div 
-                    key={i} 
-                    variants={fadeInUp}
-                    whileHover={{ y: -10 }}
-                    className="group relative p-10 rounded-[2.5rem] bg-gradient-to-b from-white/10 to-white/5 border border-white/10 backdrop-blur-md overflow-hidden hover:border-blue-500/50 hover:shadow-[0_0_50px_-12px_rgba(59,130,246,0.3)] transition-all duration-500"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    
-                    <div className="relative z-10">
-                        <h4 className="text-2xl font-bold text-white mb-4 group-hover:text-blue-300 transition-colors">{pkg.title}</h4>
-                        <div className="text-sm text-white/60 mb-8 space-y-2 bg-white/5 p-4 rounded-2xl border border-white/5">
-                        <p><span className="text-blue-400 font-bold">참여 인원:</span> {pkg.staff}</p>
-                        <p><span className="text-blue-400 font-bold">계약 기간:</span> {pkg.period}</p>
-                        </div>
-                        <ul className="space-y-4">
-                        {pkg.features.map((feat, j) => (
-                            <li key={j} className="flex items-start gap-3 text-white/80 text-sm">
-                            <CheckCircle2 size={18} className="text-blue-500 shrink-0 mt-0.5" />
-                            {feat}
-                            </li>
-                        ))}
-                        </ul>
+      {/* Packages */}
+      <section className="pb-40">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="space-y-40">
+            {packages.map((group, gi) => (
+              <div key={gi} className="relative">
+                {/* Category Header */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 border-b border-white/10 pb-8"
+                >
+                  <div className="flex items-center gap-6">
+                    <div className="p-4 bg-white/5 rounded-full border border-white/10 backdrop-blur-md">
+                      {group.icon}
                     </div>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
+                    <div>
+                      <h3 className="text-3xl md:text-5xl font-serif text-white mb-2">{group.category}</h3>
+                      <p className="text-sm text-white/40 tracking-widest uppercase">{group.desc}</p>
+                    </div>
+                  </div>
+                </motion.div>
 
-            {/* Viral Marketing */}
-            <div>
-              <motion.h3 
-                initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-                className="text-4xl font-bold text-white mb-12 flex items-center gap-4"
-              >
-                <div className="w-2 h-12 bg-purple-500 rounded-full" />
-                숏폼 & 바이럴 마케팅
-              </motion.h3>
-              <motion.div 
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="grid grid-cols-1 md:grid-cols-3 gap-8"
-              >
-                {[
-                  { title: "숏폼 바이럴 마스터", staff: "기획/제작/배포 원스톱", period: "월 8~12편", features: ["릴스/틱톡/쇼츠 트렌드 분석", "바이럴 챌린지 기획", "인플루언서 섭외 및 협업", "알고리즘 타겟팅 배포", "도달률/반응도 성과 보고"] },
-                  { title: "인스타그램 브랜딩", staff: "브랜드 마케터 / 디자이너", period: "월 관리", features: ["브랜드 톤앤매너 정립", "피드/스토리 콘텐츠 제작", "프로필 최적화", "해시태그 유입 전략", "잠재 고객 인터랙션"] },
-                  { title: "숏폼 제작 실속형", staff: "기획/편집", period: "건당 제작", features: ["트렌드 기반 컷편집", "음원 싱크 맞춤", "시선 고정 자막 효과", "고화질 렌더링"] },
-                ].map((pkg, i) => (
-                  <motion.div 
-                    key={i} 
-                    variants={fadeInUp}
-                    whileHover={{ y: -10 }}
-                    className="group relative p-10 rounded-[2.5rem] bg-gradient-to-b from-white/10 to-white/5 border border-white/10 backdrop-blur-md overflow-hidden hover:border-purple-500/50 hover:shadow-[0_0_50px_-12px_rgba(168,85,247,0.3)] transition-all duration-500"
-                  >
-                     <div className="absolute inset-0 bg-gradient-to-br from-purple-600/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    
-                     <div className="relative z-10">
-                        <h4 className="text-2xl font-bold text-white mb-4 group-hover:text-purple-300 transition-colors">{pkg.title}</h4>
-                        <div className="text-sm text-white/60 mb-8 space-y-2 bg-white/5 p-4 rounded-2xl border border-white/5">
-                        <p><span className="text-purple-400 font-bold">참여 인원:</span> {pkg.staff}</p>
-                        <p><span className="text-purple-400 font-bold">계약 기간:</span> {pkg.period}</p>
+                {/* Cards Grid */}
+                <motion.div
+                  variants={staggerContainer}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+                >
+                  {group.items.map((item, i) => (
+                    <motion.div
+                      key={i}
+                      variants={fadeInUp}
+                      className="group relative bg-[#0A0A0A] border border-white/10 hover:border-accent-primary/50 transition-all duration-500 overflow-hidden flex flex-col min-h-[500px]"
+                    >
+                      {/* Hover Glow */}
+                      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+                      <div className="p-10 flex flex-col h-full relative z-10">
+                        <div className="mb-8">
+                          <h4 className="text-2xl font-bold text-white mb-2 group-hover:text-accent-primary transition-colors duration-300">{item.title}</h4>
+                          <p className="text-white/50 text-sm">{item.subtitle}</p>
                         </div>
-                        <ul className="space-y-4">
-                        {pkg.features.map((feat, j) => (
-                            <li key={j} className="flex items-start gap-3 text-white/80 text-sm">
-                            <CheckCircle2 size={18} className="text-purple-500 shrink-0 mt-0.5" />
-                            {feat}
+
+                        <div className="mb-10 pb-10 border-b border-white/10">
+                          <span className="text-3xl font-serif text-white block mb-1">{item.price}</span>
+                          <span className="text-xs text-white/30 uppercase tracking-widest">Expected Duration</span>
+                        </div>
+
+                        <ul className="space-y-4 mb-12 flex-grow">
+                          {item.features.map((f, j) => (
+                            <li key={j} className="flex items-start gap-4 text-white/60 text-sm font-light">
+                              <Check size={16} className="text-accent-primary shrink-0 mt-0.5" />
+                              <span className="leading-relaxed">{f}</span>
                             </li>
-                        ))}
+                          ))}
                         </ul>
-                    </div>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
+
+                        <div className="mt-auto">
+                          <Link to="/contact" className="flex items-center gap-4 text-white/40 group-hover:text-white transition-colors text-sm font-bold uppercase tracking-widest">
+                            Inquire Now <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
+                          </Link>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
+
+
     </div>
   );
 };

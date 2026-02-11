@@ -8,6 +8,7 @@ import Portfolio from './pages/Portfolio';
 import Column from './pages/Column';
 import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
+import ServiceDetail from './pages/ServiceDetail';
 import NotFound from './pages/NotFound';
 
 import SmoothScroll from './components/common/SmoothScroll';
@@ -19,6 +20,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/company" element={<Company />} />
           <Route path="/service" element={<Service />} />
+          <Route path="/service/:id" element={<ServiceDetail />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/contact" element={<Contact />} />

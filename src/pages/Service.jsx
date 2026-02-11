@@ -1,214 +1,277 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Video, MonitorPlay, Share2, Smartphone, CheckCircle2, ArrowRight, Plus, Minus, AlertCircle, Lightbulb } from 'lucide-react';
-import TextReveal from '../components/common/TextReveal';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
-// Animation Variants
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
 };
+
 const staggerContainer = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.2 } }
-};
-
-const ServiceHero = () => {
-  return (
-    <section className="relative pt-40 pb-32 overflow-hidden bg-black text-white">
-      {/* Ambient Light */}
-      <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8"
-          >
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 font-bold tracking-widest uppercase text-sm">
-              Our Strategy
-            </span>
-          </motion.div>
-          
-          <TextReveal>
-            <h1 className="text-5xl md:text-8xl font-black text-white mb-8 leading-[1.1] tracking-tighter">
-              기획부터 성과까지 <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">All-in-One Marketing</span>
-            </h1>
-          </TextReveal>
-          
-          <TextReveal delay={0.2}>
-            <p className="text-xl md:text-2xl text-white/60 max-w-2xl mx-auto leading-relaxed font-medium">
-              브랜디드 콘텐츠, 바이럴, 퍼포먼스 마케팅을 하나로.<br />
-              유니버랩은 단순 대행을 넘어 브랜드의 성장을 함께 만듭니다.
-            </p>
-          </TextReveal>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const FailureAnalysisSection = () => {
-  const reasons = [
-    { title: "타겟팅이 없는 노출", desc: "누구에게 보여줄지 모르는 콘텐츠는 아무에게도 도달하지 않습니다. 정밀한 타겟 페르소나 설정이 없는 마케팅은 예산 낭비입니다." },
-    { title: "전환(Conversion) 설계 부재", desc: "단순히 조회수만 높은 것은 의미가 없습니다. 고객을 설득하고 구매 버튼을 누르게 만드는 '장치'가 콘텐츠 안에 숨겨져 있어야 합니다." },
-    { title: "데이터 없는 감(Feeling)", desc: "데이터 분석 없는 마케팅은 도박입니다. 클릭률(CTR), 이탈률, 전환율 데이터를 기반으로 끊임없이 최적화해야 합니다." },
-    { title: "일관성 없는 브랜딩", desc: "채널마다 다른 목소리를 내면 고객은 혼란스럽습니다. 하나의 통일된 메시지와 톤앤매너로 브랜드 팬덤을 구축해야 합니다." }
-  ];
-
-  return (
-    <section className="relative py-40 bg-zinc-950 text-white overflow-hidden border-t border-white/5">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="mb-24 text-center">
-          <span className="text-red-500 font-bold tracking-widest uppercase block mb-4">Problem</span>
-          <h2 className="text-4xl md:text-6xl font-black text-white mb-6">마케팅이 실패하는 이유</h2>
-          <p className="text-xl text-white/60">왜 돈을 써도 성과가 나지 않을까요? 원인은 명확합니다.</p>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {reasons.map((reason, index) => (
-            <motion.div 
-              key={index}
-              initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} transition={{ delay: index * 0.1 }}
-              className="group p-10 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-sm hover:bg-white/[0.07] hover:border-red-500/50 transition-all duration-300"
-            >
-              <div className="w-16 h-16 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center mb-8 border border-red-500/20 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_20px_rgba(239,68,68,0.2)]">
-                <AlertCircle size={32} />
-              </div>
-              <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-red-400 transition-colors">{reason.title}</h3>
-              <p className="text-white/60 leading-relaxed text-lg">{reason.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const PrinciplesSection = () => {
-  const principles = [
-    { num: "01", title: "전략 (Strategy First)", desc: "무작정 만들지 않습니다. 경쟁사 분석, 키워드 추출, 소구점 도출 등 철저한 '전략'이 선행되어야 합니다." },
-    { num: "02", title: "몰입 (Immersion)", desc: "1초 만에 고객의 시선을 사로잡는 강력한 후킹(Hooking)과 스토리텔링으로 브랜드 메시지에 몰입하게 만듭니다." },
-    { num: "03", title: "확산 (Viral Loop)", desc: "공유하고 싶게 만드는 콘텐츠 파워로 알고리즘의 선택을 받고, 자연스러운 오가닉(Organic) 확산을 유도합니다." },
-    { num: "04", title: "전환 (Action)", desc: "재미로 끝나지 않습니다. 고객의 마음을 움직여 문의, 가입, 구매라는 실질적인 '행동'을 이끌어냅니다." }
-  ];
-
-  return (
-    <section className="relative py-40 bg-black text-white overflow-hidden border-t border-white/5">
-      {/* Ambient Light */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="mb-24 text-center">
-          <div className="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-6">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400 font-bold tracking-widest uppercase text-sm">
-              Principles
-            </span>
-          </div>
-          <h2 className="text-4xl md:text-6xl font-black mb-6">성공을 부르는 4가지 원칙</h2>
-          <p className="text-xl text-white/60">유니버랩은 이 4가지 원칙을 지키며 비즈니스를 성장시킵니다.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
-          {principles.map((item, index) => (
-            <motion.div 
-              key={index}
-              initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-              className="group relative p-10 rounded-[2.5rem] bg-gradient-to-b from-white/10 to-white/5 border border-white/10 backdrop-blur-md overflow-hidden hover:border-indigo-500/50 hover:shadow-[0_0_50px_-12px_rgba(99,102,241,0.3)] transition-all duration-500"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="relative z-10">
-                 <span className="text-7xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white/20 to-transparent group-hover:from-indigo-400 group-hover:to-indigo-600 transition-all duration-500 block mb-6">
-                  {item.num}
-                </span>
-                <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-indigo-300 transition-colors">{item.title}</h3>
-                <p className="text-lg text-white/60 leading-relaxed font-medium group-hover:text-white/80 transition-colors">{item.desc}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const ProcessSection = () => {
-  const steps = [
-    { step: "01", title: "목표 설정 (KPI)", desc: "브랜드가 달성하고자 하는 정량적/정성적 목표를 명확히 정의합니다." },
-    { step: "02", title: "타겟 분석 (Persona)", desc: "누구에게 팔 것인가? 고객의 성향, 니즈, 페인포인트를 분석합니다." },
-    { step: "03", title: "채널 전략 수립", desc: "유튜브, 인스타그램, 틱톡 등 타겟에 맞는 최적의 채널 믹스를 제안합니다." },
-    { step: "04", title: "킬러 콘텐츠 기획", desc: "시장 반응을 이끌어낼 수 있는 핵심 콘텐츠를 기획하고 설계합니다." },
-    { step: "05", title: "제작 및 실행", desc: "기획 의도를 100% 구현하는 고퀄리티 콘텐츠를 제작하고 배포합니다." },
-    { step: "06", title: "성과 측정 및 보고", desc: "데이터 분석 툴을 활용하여 캠페인 성과를 측정하고 리포팅합니다." },
-    { step: "07", title: "그로스 최적화", desc: "데이터 인사이트를 바탕으로 지속적인 성장을 위한 개선점을 도출합니다." },
-    { step: "08", title: "스케일업", desc: "성공 모델을 확산하여 브랜드의 폭발적인 성장을 견인합니다." }
-  ];
-
-  return (
-    <section className="relative py-40 bg-zinc-950 text-white overflow-hidden border-t border-white/5">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="mb-24">
-          <motion.div 
-            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-             className="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-6"
-          >
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400 font-bold tracking-widest uppercase text-sm">
-              Workflow
-            </span>
-          </motion.div>
-          <motion.h2 
-            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-            className="text-4xl md:text-6xl font-black"
-          >
-            체계적인<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-500">마케팅 프로세스</span>
-          </motion.h2>
-        </div>
-        
-        <div className="border-t-2 border-white/10">
-          {steps.map((item, index) => (
-            <motion.div 
-              key={index} 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              className="group border-b border-white/10 hover:bg-white/5 transition-all duration-300"
-            >
-              <div className="py-12 flex flex-col md:flex-row md:items-center gap-8 md:gap-24 px-4 md:px-8">
-                <div className="text-5xl md:text-7xl font-black text-white/5 group-hover:text-emerald-500/20 transition-all duration-300 w-24 shrink-0 leading-none">
-                  {item.step}
-                </div>
-                <div className="flex-1 relative z-10">
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors duration-300">
-                    {item.title}
-                  </h3>
-                  <p className="text-lg text-white/60 leading-relaxed font-medium group-hover:text-white/80 transition-colors duration-300">
-                    {item.desc}
-                  </p>
-                </div>
-                <div className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -translate-x-4 group-hover:translate-x-0">
-                    <ArrowRight className="text-emerald-500 w-8 h-8" />
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.3,
+    }
+  }
 };
 
 const Service = () => {
+  const services = [
+    {
+      id: "01",
+      title: "Corporate Strategy",
+      kor: "전략 컨설팅",
+      desc: "불확실한 시장에서 기업이 나아가야 할 명확한 좌표를 제시합니다.",
+      details: ["비전 2030 수립", "신사업 타당성 분석", "사업 포트폴리오 재편", "M&A 및 투자 전략"]
+    },
+    {
+      id: "02",
+      title: "Operations Excellence",
+      kor: "운영 및 성과 관리",
+      desc: "데이터를 기반으로 비효율을 제거하고 압도적인 생산성을 확보합니다.",
+      details: ["전사 KPI/OKR 설정", "프로세스 혁신 (PI)", "비용 절감 및 효율화", "SCM/생산 최적화"]
+    },
+    {
+      id: "03",
+      title: "Organization & HR",
+      kor: "조직 및 인사",
+      desc: "전략을 실행하는 것은 결국 사람입니다. 몰입하는 조직 문화를 만듭니다.",
+      details: ["조직 구조 재설계", "평가/보상 체계 고도화", "리더십 파이프라인", "조직문화 진단"]
+    },
+    {
+      id: "04",
+      title: "Digital Transformation",
+      kor: "디지털 전환",
+      desc: "기술을 통해 기존의 비즈니스 모델을 파괴적 혁신으로 이끕니다.",
+      details: ["ERP/CRM 도입 자문", "데이터 분석 체계", "스마트 팩토리 기획", "디지털 신사업"]
+    }
+  ];
+
+  const process = [
+    { step: "01", title: "Diagnosis", desc: "현황 정밀 진단" },
+    { step: "02", title: "Strategy", desc: "맞춤형 전략 수립" },
+    { step: "03", title: "Execution", desc: "현장 실행 지원" },
+    { step: "04", title: "Review", desc: "성과 측정 및 보완" },
+  ];
+
   return (
-    <div className="bg-black min-h-screen text-white">
-      <ServiceHero />
-      <FailureAnalysisSection />
-      <PrinciplesSection />
-      <ProcessSection />
+    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-accent-primary selection:text-white">
+      {/* -------------------------------------------------------------------------- */
+      /*                               HERO SECTION                                 */
+      /* -------------------------------------------------------------------------- */}
+      <section className="relative pt-48 pb-32 border-b border-white/10 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent opacity-50" />
+
+        <div className="container mx-auto px-6 md:px-12 relative z-10">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+            className="max-w-7xl"
+          >
+            <motion.h1 variants={fadeInUp} className="text-7xl md:text-[8rem] font-black tracking-tighter mb-12 leading-[0.9]">
+              SERVICE <span className="font-serif italic font-medium text-white/50">&</span><br />
+              <span className="text-white">SOLUTIONS.</span>
+            </motion.h1>
+
+            <div className="flex flex-col md:flex-row gap-8 md:gap-24 items-start border-t border-white/20 pt-12">
+              <motion.p variants={fadeInUp} className="text-sm font-bold tracking-[0.2em] uppercase text-accent-primary max-w-[200px]">
+                Core Expertise
+              </motion.p>
+              <motion.p variants={fadeInUp} className="text-2xl md:text-4xl font-serif font-light leading-relaxed max-w-4xl text-white/90">
+                Reports don't change companies. <br />
+                <span className="font-sans font-bold border-b-2 border-accent-primary">Executive Action</span> does.
+              </motion.p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------------------- */
+      /*                             SERVICE LIST (Interactive)                     */
+      /* -------------------------------------------------------------------------- */}
+      <section>
+        {services.map((s, i) => (
+          <div key={i} className="group border-b border-white/10 hover:bg-[#0A0A0A] transition-all duration-500 cursor-default">
+            <div className="container mx-auto px-6 md:px-12 py-24">
+              <div className="flex flex-col md:flex-row gap-12 md:gap-32 items-start">
+
+                {/* Left: ID & Title */}
+                <div className="md:w-5/12 relative">
+                  <span className="absolute -left-4 top-0 text-[10rem] font-serif font-black text-white/[0.02] leading-none -z-10 group-hover:text-white/[0.05] transition-colors duration-500 select-none">
+                    {s.id}
+                  </span>
+                  <h2 className="text-5xl md:text-6xl font-serif italic text-white/50 group-hover:text-white transition-colors duration-500 mb-6">
+                    {s.title}
+                  </h2>
+                  <div className="h-0.5 w-12 bg-accent-primary origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 delay-100" />
+                </div>
+
+                {/* Right: Content */}
+                <div className="md:w-7/12 flex flex-col pt-4">
+                  <h3 className="text-3xl font-bold mb-6 text-white group-hover:translate-x-2 transition-transform duration-300">
+                    {s.kor}
+                  </h3>
+                  <p className="text-xl text-white/60 leading-relaxed mb-10 max-w-2xl group-hover:text-white/80 transition-colors duration-300">
+                    {s.desc}
+                  </p>
+
+                  {/* Detail Tags - Scale/Fade interaction */}
+                  <div className="grid grid-cols-2 gap-y-4 gap-x-8">
+                    {s.details.map((d, j) => (
+                      <div key={j} className="flex items-center gap-3 text-sm font-medium text-white/30 group-hover:text-white/70 transition-colors duration-500" style={{ transitionDelay: `${j * 50}ms` }}>
+                        <Plus size={12} className="text-accent-primary" />
+                        {d}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* -------------------------------------------------------------------------- */
+      /*                             PROCESS (Timeline)                             */
+      /* -------------------------------------------------------------------------- */}
+      <section className="py-32 bg-zinc-950">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="mb-20">
+            <h2 className="text-4xl md:text-6xl font-black mb-6">Execution Method</h2>
+            <p className="text-white/50 text-lg max-w-2xl">
+              검증된 4단계 프로세스를 통해 전략을 현실로 만듭니다.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-0 border-t border-white/10">
+            {process.map((p, i) => (
+              <div key={i} className="pt-12 relative group">
+                <div className="hidden md:block absolute top-0 left-0 w-full h-[1px] bg-white/10 group-hover:bg-accent-primary transition-colors duration-500" />
+                <div className="hidden md:block absolute top-[-5px] left-0 w-[10px] h-[10px] rounded-full bg-[#1a1a1a] border border-white/30 group-hover:border-accent-primary group-hover:bg-accent-primary transition-all duration-500" />
+
+                <span className="block text-5xl font-black text-white/10 mb-6 group-hover:text-white/30 transition-colors">
+                  {p.step}
+                </span>
+                <h3 className="text-xl font-bold mb-2">{p.title}</h3>
+                <p className="text-white/50">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------------------- */
+      /*                             RECENT ENGAGEMENTS                             */
+      /* -------------------------------------------------------------------------- */}
+      <section className="py-40 bg-zinc-950 border-t border-white/10">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="flex flex-col md:flex-row items-end justify-between mb-24">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+              <span className="text-accent-primary font-bold tracking-widest uppercase text-sm mb-4 block">Proven Performance</span>
+              <h2 className="text-5xl md:text-7xl font-sans font-black leading-none tracking-tighter">
+                Track<br /><span className="text-white/30 font-serif italic">Record.</span>
+              </h2>
+            </motion.div>
+
+            <Link to="/portfolio" className="hidden md:inline-flex items-center gap-3 text-white font-bold hover:text-accent-primary transition-colors mt-8 md:mt-0 group">
+              View All Projects <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {[
+              { client: "Global Tech A Corp", project: "Post-Merger Integration", category: "Strategy", result: "Synergy Roadmap & Org Restructuring" },
+              { client: "Retail Group B", project: "Subscription Model Pivot", category: "Business Model", result: "New Revenue Stream Launch" },
+              { client: "Manufacturing C Ind", project: "Smart Factory Optimization", category: "Operations", result: "15% Productivity Increase" },
+              { client: "Bio-Pharma D Inc", project: "North America Market Entry", category: "Global Strategy", result: "Strategic Partnership & Branch Setup" },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="group p-10 bg-[#0F0F0F] border border-white/5 hover:border-accent-primary/50 hover:bg-[#141414] transition-all duration-500 relative overflow-hidden"
+              >
+                {/* Decorative background number */}
+                <span className="absolute top-4 right-6 text-6xl font-black text-white/[0.02] group-hover:text-white/[0.04] transition-colors">
+                  0{i + 1}
+                </span>
+
+                <div className="flex justify-between items-start mb-12">
+                  <span className="inline-block px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-bold tracking-widest uppercase text-white/60 group-hover:text-accent-primary group-hover:border-accent-primary/30 transition-colors">
+                    {item.category}
+                  </span>
+                  <ArrowUpRight className="text-white/20 group-hover:text-accent-primary transition-colors" size={24} />
+                </div>
+
+                <h3 className="text-3xl font-serif font-medium text-white mb-2 group-hover:text-white hover:underline decoration-1 underline-offset-4 transition-all">
+                  {item.project}
+                </h3>
+                <p className="text-sm font-bold text-white/40 uppercase tracking-wider mb-6">
+                  {item.client}
+                </p>
+                <div className="pt-6 border-t border-white/5 group-hover:border-white/10 transition-colors">
+                  <p className="text-white/60 text-lg">
+                    "<span className="text-white">{item.result}</span>"
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------------------- */
+      /*                             SERVICE PROMISE (Premium)                      */
+      /* -------------------------------------------------------------------------- */}
+      <section className="py-40 bg-[#050505] border-t border-white/10 relative overflow-hidden">
+        {/* Ambient Background Glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent-primary/5 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="container mx-auto px-6 md:px-12 relative z-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1 }}
+          >
+            <h2 className="text-xl font-bold tracking-[0.3em] uppercase text-accent-primary mb-12">
+              Our Philosophy
+            </h2>
+
+            <div className="max-w-4xl mx-auto relative">
+              {/* Decorative Quote Marks */}
+              <span className="absolute -top-12 -left-4 text-8xl font-serif text-white/10 opacity-50">“</span>
+
+              <p className="text-3xl md:text-5xl font-serif font-medium leading-relaxed text-white/90 mb-16">
+                Reports don't change the world.<br />
+                <span className="text-white border-b-2 border-accent-primary pb-1">Decisive Action</span> does.
+              </p>
+
+              <div className="space-y-6 text-lg text-white/50 font-light leading-loose">
+                <p>
+                  유니버랩은 "보기 좋은 보고서"를 지양합니다.<br className="hidden md:block" />
+                  우리는 고객의 비즈니스 현장에 즉시 적용 가능한 <strong className="text-white font-medium">실질적인 솔루션</strong>만을 제안하며,<br className="hidden md:block" />
+                  모든 프로젝트에서 <strong className="text-white font-medium">최고 수준의 보안(Security)</strong>을 유지할 것을 약속드립니다.
+                </p>
+              </div>
+
+              {/* Signature Block */}
+              <div className="mt-20 flex flex-col items-center">
+                <div className="w-px h-16 bg-gradient-to-b from-transparent via-white/20 to-transparent mb-8" />
+                <p className="font-serif italic text-2xl text-white mb-2">Univerlab Media</p>
+                <p className="text-xs font-bold tracking-[0.2em] uppercase text-white/30">Consulting Group</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 };

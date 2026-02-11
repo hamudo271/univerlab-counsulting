@@ -1,149 +1,106 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, ArrowRight } from 'lucide-react';
 import TextReveal from '../components/common/TextReveal';
 
+const fadeInUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
+};
+
 const Contact = () => {
+  // Scroll to top
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <div className="pt-40 pb-20 bg-black min-h-screen text-white overflow-hidden relative">
-      {/* Ambient Light */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none" />
+    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-accent-primary selection:text-white relative overflow-hidden flex flex-col justify-center">
+      {/* Ambient Background Glows (Subtle Gold/White) */}
+      <div className="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-white/5 rounded-full blur-[150px] pointer-events-none opacity-40" />
+      <div className="absolute bottom-[-20%] left-[-10%] w-[800px] h-[800px] bg-accent-primary/10 rounded-full blur-[150px] pointer-events-none opacity-30" />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-20">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-6"
-          >
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 font-bold tracking-widest uppercase text-sm">
-              Contact Us
-            </span>
-          </motion.div>
-          
-          <TextReveal>
-            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">Start a Project</h1>
-          </TextReveal>
-          <TextReveal delay={0.2}>
-             <p className="text-xl text-white/60 max-w-2xl mx-auto leading-relaxed">
-              성공적인 프로젝트의 시작, 유니버랩 미디어와 함께하세요.<br/>
-              문의주시면 24시간 이내에 담당자가 연락드립니다.
-            </p>
-          </TextReveal>
-        </div>
+      <div className="container mx-auto px-6 md:px-12 relative z-10 py-32 md:py-40">
+        <div className="flex flex-col lg:flex-row gap-20 lg:gap-32">
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
-          {/* Contact Info */}
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="space-y-12"
+          {/* Left: Information (Concierge Style) */}
+          <motion.div
+            initial="hidden" animate="visible" variants={fadeInUp}
+            className="flex-1 lg:max-w-xl"
           >
-            <div className="space-y-8">
-              <h2 className="text-3xl font-bold text-white mb-8">Get in Touch</h2>
-              
-              <div className="space-y-6">
-                {[
-                  { icon: <Mail className="w-6 h-6" />, title: "Email", value: "contact@univerlabmedia.co.kr", color: "text-blue-400", bg: "bg-blue-400/10" },
-                  { icon: <Phone className="w-6 h-6" />, title: "Phone", value: "010-2339-9321", color: "text-purple-400", bg: "bg-purple-400/10" },
-                  { icon: <MapPin className="w-6 h-6" />, title: "Address", value: "서울 성동구 뚝섬로13길 38 KT&G상상플래닛 6층", color: "text-pink-400", bg: "bg-pink-400/10" },
-                  { icon: <Clock className="w-6 h-6" />, title: "Business Hours", value: "Mon - Fri, 10:00 - 19:00", color: "text-emerald-400", bg: "bg-emerald-400/10" }
-                ].map((item, index) => (
-                  <motion.div 
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.4 + (index * 0.1) }}
-                    className="group flex items-start space-x-4 p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/10 transition-all duration-300"
-                  >
-                    <div className={`p-3 rounded-xl ${item.bg} ${item.color} border border-white/5`}>
-                      {item.icon}
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-white mb-1 group-hover:text-white/90 transition-colors">{item.title}</h3>
-                      <p className="text-white/60 group-hover:text-white/80 transition-colors">{item.value}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+            <div className="mb-20">
+              <span className="text-accent-primary font-bold tracking-[0.2em] uppercase text-xs block mb-6">Private Concierge</span>
+              <h1 className="text-6xl md:text-8xl font-black tracking-tighter mb-10 leading-[0.9]">
+                INITIATE<br />
+                <span className="text-white/30 font-serif italic">DIALOGUE.</span>
+              </h1>
+              <div className="w-16 h-px bg-white/20 mb-10" />
+              <p className="text-xl md:text-2xl text-white/60 leading-relaxed font-light">
+                경영의 난제는 기밀과 신뢰를 요합니다.<br />
+                귀사의 고민을 가장 안전하고 전문적인 방식으로 다루겠습니다.
+              </p>
+            </div>
+
+            <div className="space-y-12">
+              {[
+                { label: "Direct Line", value: "010-2339-9321", desc: "Mon-Fri, 10:00 - 19:00" },
+                { label: "Secure Mail", value: "contact@univerlab.co.kr", desc: "Encrypted & Confidential" },
+                { label: "Headquarters", value: "Seoul, Seongdong-gu", desc: "Ttukseom-ro 13-gil 38, KT&G Sangsang Planet 6F" }
+              ].map((item, i) => (
+                <div key={i}>
+                  <p className="text-xs font-bold tracking-widest text-white/30 uppercase mb-2">{item.label}</p>
+                  <p className="text-2xl font-serif text-white mb-1">{item.value}</p>
+                  <p className="text-sm text-white/40">{item.desc}</p>
+                </div>
+              ))}
             </div>
           </motion.div>
 
-          {/* Contact Form */}
-          <motion.div 
+          {/* Right: Minimalist Form */}
+          <motion.div
             initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4 }}
-            className="relative bg-white/5 p-8 md:p-10 rounded-3xl border border-white/10 backdrop-blur-md"
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="flex-1"
           >
-             <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent rounded-3xl pointer-events-none" />
-            
-            <form className="space-y-6 relative z-10">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-white/80 ml-1">Name</label>
-                  <input 
-                    type="text" 
-                    className="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/10 text-white placeholder-white/30 focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 outline-none transition-all"
-                    placeholder="홍길동"
-                  />
+            <form className="space-y-12 border-l border-white/10 pl-0 lg:pl-20">
+              <div className="space-y-8">
+                <div className="group">
+                  <label className="block text-xs font-bold tracking-widest text-white/40 uppercase mb-4 group-focus-within:text-accent-primary transition-colors">Client Info</label>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <input type="text" placeholder="Name" className="w-full bg-transparent border-b border-white/20 py-4 text-xl text-white placeholder-white/20 focus:border-accent-primary focus:outline-none transition-colors font-serif" />
+                    <input type="text" placeholder="Company / Position" className="w-full bg-transparent border-b border-white/20 py-4 text-xl text-white placeholder-white/20 focus:border-accent-primary focus:outline-none transition-colors font-serif" />
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-white/80 ml-1">Company</label>
-                  <input 
-                    type="text" 
-                    className="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/10 text-white placeholder-white/30 focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 outline-none transition-all"
-                    placeholder="회사명"
-                  />
+
+                <div className="group">
+                  <label className="block text-xs font-bold tracking-widest text-white/40 uppercase mb-4 group-focus-within:text-accent-primary transition-colors">Contact Details</label>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <input type="email" placeholder="Email Address" className="w-full bg-transparent border-b border-white/20 py-4 text-xl text-white placeholder-white/20 focus:border-accent-primary focus:outline-none transition-colors font-serif" />
+                    <input type="tel" placeholder="Phone Number" className="w-full bg-transparent border-b border-white/20 py-4 text-xl text-white placeholder-white/20 focus:border-accent-primary focus:outline-none transition-colors font-serif" />
+                  </div>
                 </div>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-white/80 ml-1">Email</label>
-                  <input 
-                    type="email" 
-                    className="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/10 text-white placeholder-white/30 focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 outline-none transition-all"
-                    placeholder="example@company.com"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-white/80 ml-1">Phone</label>
-                  <input 
-                    type="tel" 
-                    className="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/10 text-white placeholder-white/30 focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 outline-none transition-all"
-                    placeholder="010-0000-0000"
-                  />
+
+                <div className="group">
+                  <label className="block text-xs font-bold tracking-widest text-white/40 uppercase mb-4 group-focus-within:text-accent-primary transition-colors">Inquiry Context</label>
+                  <textarea rows="4" placeholder="Briefly describe your challenge or requirement..." className="w-full bg-transparent border-b border-white/20 py-4 text-xl text-white placeholder-white/20 focus:border-accent-primary focus:outline-none transition-colors font-serif resize-none" />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-white/80 ml-1">Budget</label>
-                <select className="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/10 text-white placeholder-white/30 focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 outline-none transition-all appearance-none cursor-pointer">
-                  <option value="" className="bg-zinc-900 text-white/50">예산 범위를 선택해주세요</option>
-                  <option value="under_5m" className="bg-zinc-900">500만원 미만</option>
-                  <option value="5m_10m" className="bg-zinc-900">500만원 ~ 1,000만원</option>
-                  <option value="10m_30m" className="bg-zinc-900">1,000만원 ~ 3,000만원</option>
-                  <option value="over_30m" className="bg-zinc-900">3,000만원 이상</option>
-                </select>
+              <div className="pt-8">
+                <button type="button" className="group flex items-center gap-6 text-2xl font-black text-white hover:text-accent-primary transition-colors">
+                  SEND REQUEST
+                  <span className="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-accent-primary group-hover:border-accent-primary transition-all duration-300">
+                    <ArrowRight className="group-hover:-rotate-45 transition-transform duration-300" size={24} />
+                  </span>
+                </button>
+                <p className="mt-6 text-xs text-white/30 max-w-sm leading-relaxed">
+                  * 귀하의 문의 내용은 SSL 암호화되어 전송되며, 유니버랩의 엄격한 보안 정책에 따라 관리됩니다.
+                </p>
               </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-white/80 ml-1">Message</label>
-                <textarea 
-                  rows="4"
-                  className="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/10 text-white placeholder-white/30 focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 outline-none transition-all resize-none"
-                  placeholder="프로젝트에 대해 자유롭게 이야기해주세요."
-                ></textarea>
-              </div>
-
-              <button className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-lg hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300 flex items-center justify-center gap-2 group">
-                문의하기
-                <Send size={20} className="group-hover:translate-x-1 transition-transform" />
-              </button>
             </form>
           </motion.div>
+
         </div>
       </div>
     </div>
